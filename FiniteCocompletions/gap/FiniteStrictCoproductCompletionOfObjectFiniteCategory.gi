@@ -200,6 +200,34 @@ InstallMethod( FiniteStrictCoproductCompletionOfObjectFiniteCategory,
         end );
         
     fi;
+
+        if HasIsObjectFiniteCategory( C ) and IsObjectFiniteCategory( C ) then
+        AddRandomObjectByInteger( UCm,
+          function( UCm, n )
+            local underlying_cat, basic_objects;
+            underlying_cat := UnderlyingCategory( UCm );
+            # basic_objects := SetOfObjectsOfUnderlyingCategory( UCm );
+            basic_objects := SetOfObjects( underlying_cat );
+            if IsEmpty( basic_objects ) then
+                Error( "No" );
+            fi;
+            return ObjectConstructor( UCm, [ n, List( [ 1 .. n  ], x -> Random( basic_objects ) ) ] );
+    end, 1 );
+
+    #     AddRandomMorphismByInteger( UCm,
+    #       function( UCm, n )
+    #         local underlying_cat, basic_objects, source, target;
+    #         underlying_cat := UnderlyingCategory( UCm );
+    #         # basic_objects := SetOfObjectsOfUnderlyingCategory( UCm );
+    #         basic_objects := SetOfObjects( underlying_cat );
+    #         if IsEmpty( basic_objects ) then
+    #             Error( "No" );
+    #         fi;
+    #         source := ObjectConstructor( UCm, [ n, List( [ 1 .. n  ], x -> Random( basic_objects ) ) ] );
+    #         target := ObjectConstructor( UCm, [ n, List( [ 1 .. n  ], x -> Random( basic_objects ) ) ] );
+    #         return MorphismConstructor( UCm, [ "something here" ] )
+    #       end, 1 );
+    fi;
     
     if CanCompute( C, "IsEqualForObjects" ) and
        CanCompute( C, "IsWellDefinedForMorphisms" ) then
@@ -919,6 +947,33 @@ InstallMethod( FiniteStrictCoproductCompletionOfObjectFiniteCategory,
         
     fi;
     
+    # if HasIsObjectFiniteCategory( C ) and IsObjectFiniteCategory( C ) then
+    #     AddRandomObjectByInteger( UCm,
+    #       function( UCm, n )
+    #         local underlying_cat, basic_objects;
+    #         underlying_cat := UnderlyingCategory( UCm );
+    #         # basic_objects := SetOfObjectsOfUnderlyingCategory( UCm );
+    #         basic_objects := SetOfObjects( underlying_cat );
+    #         if IsEmpty( basic_objects ) then
+    #             Error( "No" );
+    #         fi;
+    #         return ObjectConstructor( UCm, [ n, List( [ 1 .. n  ], x -> Random( basic_objects ) ) ] );
+    #     end, 1 );
+    #     AddRandomMorphismByInteger( UCm,
+    #       function( UCm, n )
+    #         local underlying_cat, basic_objects, source, target;
+    #         underlying_cat := UnderlyingCategory( UCm );
+    #         # basic_objects := SetOfObjectsOfUnderlyingCategory( UCm );
+    #         basic_objects := SetOfObjects( underlying_cat );
+    #         if IsEmpty( basic_objects ) then
+    #             Error( "No" );
+    #         fi;
+    #         source := ObjectConstructor( UCm, [ n, List( [ 1 .. n  ], x -> Random( basic_objects ) ) ] );
+    #         target := ObjectConstructor( UCm, [ n, List( [ 1 .. n  ], x -> Random( basic_objects ) ) ] );
+    #         return MorphismConstructor( UCm, [ "something here" ] )
+    #       end, 1 );
+    # fi;
+
     if CAP_NAMED_ARGUMENTS.FinalizeCategory then
         Finalize( UCm );
     fi;
@@ -1245,3 +1300,32 @@ InstallMethod( DisplayString,
         "A morphism in ", Name( CapCategory( phi ) ), " given by the above data\n" );
     
 end );
+
+
+
+##
+# InstallMethod( RandomObjectByInteger,
+#       [ IsFiniteStrictCoproductCompletionOfObjectFiniteCategory , IsInt ],
+#   function( cat, n )
+#     local basic_objects;
+#     basic_objects := SetOfObjectsOfUnderlyingCategory( cat );
+#     if IsEmpty( basic_objects ) then
+#       Error( "No" );
+#     fi;
+#     return ObjectConstructor( cat, [ n, List( [ 1 .. n  ], x -> Random( basic_objects ) ) ] );
+# end );
+
+
+##
+# AddDerivationToCAP( RandomObjectByInteger,
+#       "Documentation",
+#       [ [ ] ],
+#   function( cat, n )
+#     local basic_objects;
+#     basic_objects := SetOfObjectsOfUnderlyingCategory( cat );
+#     if IsEmpty( basic_objects ) then
+#       Error( "No" );
+#     fi;
+#     return ObjectConstructor( cat, [ n, List( [ 1 .. n  ], x -> Random( basic_objects ) ) ] );
+# end : CategoryFilter := IsFiniteStrictCoproductCompletionOfObjectFiniteCategory );
+

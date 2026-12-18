@@ -53,6 +53,19 @@ DeclareAttribute( "FiniteStrictCoproductCompletionOfObjectFiniteCategory",
 #    
 #end );
 
+
+####################################
+#
+#! @Section Random Methods
+#
+####################################
+
+#! @Description
+#!  [placeholder]
+#! @Arguments C, n
+DeclareOperation( "RandomObjectByInteger", [ IsFiniteStrictCoproductCompletionOfObjectFiniteCategory, IsInt ] );
+# #! @InsertChunk [placeholder]
+
 ####################################
 #
 #! @Section Attributes
